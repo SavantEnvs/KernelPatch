@@ -1,0 +1,9 @@
+project: savantenvs/KernelPatch
+target: kptools-bzimage
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/kptools-bzimage/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/kptools repack-bzimage @@ bzimage.out
+    afl: true
+    timeout: 10

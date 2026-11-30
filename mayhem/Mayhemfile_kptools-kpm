@@ -1,0 +1,9 @@
+project: savantenvs/KernelPatch
+target: kptools-kpm
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/kptools-kpm/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/kptools -l -M @@
+    afl: true
+    timeout: 10

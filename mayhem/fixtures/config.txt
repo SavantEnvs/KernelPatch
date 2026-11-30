@@ -1,0 +1,3 @@
+CONFIG_KPTEST=y
+CONFIG_LOCALVERSION="-kptest"
+# CONFIG_KPNONE is not set

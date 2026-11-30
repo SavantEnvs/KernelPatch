@@ -1,0 +1,10 @@
+project: savantenvs/KernelPatch
+target: kptools-patch
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/kptools-patch/testsuite
+cmds:
+  # mayhem-lint: ok-image-path — -k names a read-only INPUT (the fixture kpimg); the output -o is relative.
+  - cmd: /mayhem/mayhem/out/fuzz/kptools -p -i @@ -k /mayhem/mayhem/fixtures/kpimg -s fuzzkey12 -o out.img
+    afl: true
+    timeout: 10

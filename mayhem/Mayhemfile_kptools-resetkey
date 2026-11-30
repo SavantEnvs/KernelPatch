@@ -1,0 +1,9 @@
+project: savantenvs/KernelPatch
+target: kptools-resetkey
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/kptools-resetkey/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/kptools -r -i @@ -s fuzzkey12 -o out.img
+    afl: true
+    timeout: 10
